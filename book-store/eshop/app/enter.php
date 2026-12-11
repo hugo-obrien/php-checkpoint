@@ -10,6 +10,6 @@
         <input type="password" name="password" size="25">
     </div>
     <div>
-        <input type="submit" value="Создать">
+        <input type="submit" value="Войти">
     </div>
 </form>

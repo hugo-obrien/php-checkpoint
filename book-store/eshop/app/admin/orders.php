@@ -1,12 +1,13 @@
 <h1>Поступившие заказы:</h1>
 <a href='/admin'>Назад в админку</a>
 <hr>
-<h2>Заказ номер: </h2>
-<p><b>Заказчик</b>: </p>
-<p><b>Email</b>: </p>
-<p><b>Телефон</b>: </p>
-<p><b>Адрес доставки</b>: </p>
-<p><b>Дата размещения заказа</b>: </p>
+<?php foreach (Eshop::getOrders() as $order): ?>
+<h2>Заказ номер: <?= htmlspecialchars($order->getOrderId()) ?></h2>
+<p><b>Заказчик</b>: <?= htmlspecialchars($order->getCustomer()) ?></p>
+<p><b>Email</b>: <?= htmlspecialchars($order->getEmail()) ?></p>
+<p><b>Телефон</b>: <?= htmlspecialchars($order->getPhone()) ?></p>
+<p><b>Адрес доставки</b>: <?= htmlspecialchars($order->getAddress()) ?></p>
+<p><b>Дата размещения заказа</b>: <?= htmlspecialchars($order->getCreated()) ?></p>
 
 <h3>Купленные товары:</h3>
 <table>
@@ -18,5 +19,25 @@
 	<th>Цена, руб.</th>
 	<th>Количество</th>
 </tr>
+<?php $n = 1; $total = 0; foreach ($order->getItems() as $row): ?>
+<?php
+$book = $row['book'];
+$sum = $book->getPrice() * $row['quantity'];
+$total += $sum;
+?>
+<tr>
+	<td><?= $n++ ?></td>
+	<td><?= htmlspecialchars($book->getTitle()) ?></td>
+	<td><?= htmlspecialchars($book->getAuthor()) ?></td>
+	<td><?= (int) $book->getPubyear() ?></td>
+	<td><?= number_format((float) $book->getPrice(), 2, '.', ' ') ?></td>
+	<td><?= (int) $row['quantity'] ?></td>
+</tr>
+<?php endforeach; ?>
 </table>
-<p>Всего товаров в заказе на сумму:  руб.</p>
+<p>Всего товаров в заказе на сумму: <?= number_format($total, 2, '.', ' ') ?> руб.</p>
+<hr>
+<?php endforeach; ?>
+<?php if (!isset($order)): ?>
+<p>Заказов пока нет.</p>
+<?php endif; ?>
