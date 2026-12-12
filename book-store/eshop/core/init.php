@@ -3,17 +3,13 @@ const CORE_DIR = 'core/';
 const APP_DIR = 'app/';
 const ADMIN_DIR = APP_DIR . 'admin/';
 
-// Конфигурация вынесена в отдельный файл.
+// Конфигурация лежит в отдельном файле.
 $config = require CORE_DIR . 'config.php';
 
-// Открываем сессию раньше, чтобы корзина и авторизация могли её использовать.
+// Сессию открываем до корзины и авторизации, чтобы обе могли её использовать.
 session_start();
 
-/* 
-    ////////////////////////////////////
-    ////// ЭТОТ БЛОК ДЛЯ ОТЛАДКИ //////
-    ///////////////////////////////////
-*/
+// Подключаем классы из core, app и admin по имени файла.
 set_include_path(get_include_path() . PATH_SEPARATOR . CORE_DIR . PATH_SEPARATOR . APP_DIR . PATH_SEPARATOR . ADMIN_DIR);
 spl_autoload_extensions('.class.php');
 spl_autoload_register();
@@ -34,14 +30,9 @@ function exception_handler($e) {
     errors_log($e->getMessage(), $e->getFile(), $e->getLine());
 }
 set_exception_handler('exception_handler');
-/* 
-    //////////////////////////////////////////////////////////////
-    /////////////////////////////////////////////////////////////
-    /////////////////////////////////////////////////////////////
-*/
 
-// Устанавливаем соединение с базой данных.
+// Обработчики ошибок и исключений пишут в error.log.
 Eshop::init($config);
 
-// Корзина покупателя: кука eshop или новая пустая корзина.
+// Корзина покупателя в куке eshop: читаем её или создаём пустую.
 Basket::init();

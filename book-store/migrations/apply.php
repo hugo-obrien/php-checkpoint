@@ -31,7 +31,7 @@ foreach ($files as $file) {
         }
         echo "$base: " . count($matches) . " процедур(ы) обновлены\n";
     } else {
-        // Простой файл: убираем строки-комментарии и выполняем по одному оператору через ;.
+        // Файл без процедур: отбрасываем комментарии и выполняем по одному оператору через ;.
         $clean = implode("\n", array_filter(
             array_map('trim', explode("\n", $sql)),
             function ($line) { return $line === '' || strpos($line, '--') !== 0; }

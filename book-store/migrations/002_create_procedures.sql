@@ -1,6 +1,6 @@
 -- Хранимые процедуры книжного магазина.
--- Один блок между @PROC и @END = один CREATE PROCEDURE.
--- Скрипт apply.php выполняет каждый блок отдельным запросом.
+-- один CREATE PROCEDURE на блок между @PROC и @END.
+-- apply.php выполняет каждый блок отдельным запросом.
 
 -- @PROC spAddItemToCatalog
 DROP PROCEDURE IF EXISTS spAddItemToCatalog;

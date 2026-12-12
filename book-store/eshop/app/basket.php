@@ -1,4 +1,4 @@
-<p>Вернуться в <a href='/catalog'>каталог</a></p>
+<p><a href='/catalog'>&larr; Вернуться в каталог</a></p>
 <h1>Ваша корзина</h1>
 <?php $items = Eshop::getItemsFromBasket(); ?>
 <table>
@@ -25,18 +25,17 @@ $id = (int) $book->getId();
 	<td><?= (int) $book->getPubyear() ?></td>
 	<td><?= number_format((float) $book->getPrice(), 2, '.', ' ') ?></td>
 	<td><?= (int) $row['quantity'] ?></td>
-	<td><a href="remove_item_from_basket?id=<?= $id ?>">удалить</a></td>
+	<td class="tr-buttons"><a href="remove_item_from_basket?id=<?= $id ?>">удалить</a></td>
 </tr>
 <?php endforeach; ?>
 </table>
 
-<p>Всего товаров в корзине на сумму: <?= number_format($total, 2, '.', ' ') ?> руб.</p>
+<p>Всего товаров в корзине на сумму: <strong><?= number_format($total, 2, '.', ' ') ?> руб.</strong></p>
 
 <?php if ($items === []): ?>
 <p>Корзина пуста.</p>
 <?php else: ?>
-<div style="text-align:center">
-	<input type="button" value="Оформить заказ!"
-                      onclick="location.href='/create_order'" />
+<div class="tr-buttons">
+	<a class="btn" href="/create_order">Оформить заказ!</a>
 </div>
 <?php endif; ?>

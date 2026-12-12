@@ -13,7 +13,7 @@ class BookIterator implements Iterator
 
     public function rewind(): void
     {
-        // PDOStatement нельзя перемотать, поэтому обход возможен один раз.
+        // PDOStatement не перематывается, поэтому итерируем один раз.
         if ($this->rewound) {
             throw new RuntimeException('BookIterator: повторный обход не поддерживается.');
         }

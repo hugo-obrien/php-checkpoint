@@ -1,5 +1,5 @@
 <h1>Вход в админку</h1>
-<p>Вернуться в <a href='/catalog'>каталог</a></p>
+<p><a href='/catalog'>&larr; Вернуться в каталог</a></p>
 <form action="login" method="post">
     <div>
         <label>Логин:</label>

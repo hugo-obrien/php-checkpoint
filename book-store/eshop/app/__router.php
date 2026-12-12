@@ -2,13 +2,13 @@
 $path = parse_url($_SERVER['REQUEST_URI'])['path'];
 $path = rtrim($path, '/');
 
-// Ключ admin в сессии обязателен для всего, что под /admin/*, кроме входа.
+// Ключ admin в сессии требуется для всех путей /admin/*, кроме входа.
 if (strpos($path, '/admin') === 0 && $path !== '/admin/login' && !Eshop::isAdmin()) {
     header('Location: /enter');
     exit;
 }
 
-// Отдельная маршрутизация для админ-раздела.
+// Маршруты администратора.
 if (strpos($path, '/admin') === 0) {
     switch ($path) {
         case '/admin':
@@ -38,7 +38,7 @@ if (strpos($path, '/admin') === 0) {
     return;
 }
 
-// Публичная часть сайта.
+// Публичные маршруты сайта.
 switch ($path) {
     case '':
     case '/index.php':

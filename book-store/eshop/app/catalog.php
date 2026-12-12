@@ -1,8 +1,5 @@
 <h1>Каталог товаров</h1>
-<p class='admin'><a href='admin'>админка</a></p>
-<p>Товаров в <a href='basket'>корзине</a>: <?=
-    ($b = Basket::read()) ? count(array_diff_key($b, ['order-id' => true])) : 0
-?></p>
+<p class='admin'><a href='/admin'>админка</a></p>
 <table>
 <tr>
 	<th>Название</th>
@@ -17,9 +14,12 @@
 	<td><?= htmlspecialchars($book->getAuthor()) ?></td>
 	<td><?= (int) $book->getPubyear() ?></td>
 	<td><?= number_format((float) $book->getPrice(), 2, '.', ' ') ?></td>
-	<td>
-		<a href="add_item_to_basket?id=<?= (int) $book->getId() ?>">добавить</a>
+	<td class="tr-buttons">
+		<a class="btn" href="add_item_to_basket?id=<?= (int) $book->getId() ?>">В корзину</a>
 	</td>
 </tr>
 <?php endforeach; ?>
 </table>
+<?php if (count(Basket::read()) === 0): ?>
+<p>Каталог пуст. Добавьте товары из админки.</p>
+<?php endif; ?>

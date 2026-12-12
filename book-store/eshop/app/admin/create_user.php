@@ -1,5 +1,5 @@
 <h1>Добавить пользователя</h1>
-<p><a href='/admin'>Назад в админку</a></p>
+<p><a href='/admin'>&larr; Назад в админку</a></p>
 <form action="save_user" method="post">
     <div>
         <label>Логин:</label> 

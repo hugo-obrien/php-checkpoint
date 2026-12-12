@@ -1,7 +1,8 @@
 <h1>Поступившие заказы:</h1>
-<a href='/admin'>Назад в админку</a>
+<p><a href='/admin'>&larr; Назад в админку</a></p>
 <hr>
 <?php foreach (Eshop::getOrders() as $order): ?>
+<article class="card">
 <h2>Заказ номер: <?= htmlspecialchars($order->getOrderId()) ?></h2>
 <p><b>Заказчик</b>: <?= htmlspecialchars($order->getCustomer()) ?></p>
 <p><b>Email</b>: <?= htmlspecialchars($order->getEmail()) ?></p>
@@ -35,8 +36,8 @@ $total += $sum;
 </tr>
 <?php endforeach; ?>
 </table>
-<p>Всего товаров в заказе на сумму: <?= number_format($total, 2, '.', ' ') ?> руб.</p>
-<hr>
+<p>Всего товаров в заказе на сумму: <strong><?= number_format($total, 2, '.', ' ') ?> руб.</strong></p>
+</article>
 <?php endforeach; ?>
 <?php if (!isset($order)): ?>
 <p>Заказов пока нет.</p>

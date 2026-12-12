@@ -1,5 +1,5 @@
 <?php
-// Вход администратора.
+// Входит администратор.
 
 $login = Cleaner::str($_POST['login'] ?? '');
 $password = (string) ($_POST['password'] ?? '');
